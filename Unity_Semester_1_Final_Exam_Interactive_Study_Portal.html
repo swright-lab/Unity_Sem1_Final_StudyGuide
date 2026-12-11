@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Unity C# Semester 1 Exam Prep — Units 1–3 Study Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+
+      /* Shared tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    code, pre {
+      font-family: var(--font-label);
+    }
+
+    /* Header & Jump Navigation */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-title-group {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 720px;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      max-width: 62ch;
+    }
+    .integrity-note {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--cyan-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: var(--rounded);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Readiness KPI Grid */
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .metric-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.active-chip {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Sections */
+    .study-section {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .unit-check-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-check-btn.done {
+      background: var(--sage-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--tertiary);
+    }
+
+    /* Panels & Concept Grids */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .concept-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .concept-card h3 {
+      color: var(--on-surface);
+    }
+    .concept-card p {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .inline-code {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--background);
+      border: var(--hairline);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      color: var(--primary);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+    .warn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--amber-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+
+    /* Interactive C# Code Breakdown Component */
+    .breakdown-wrapper {
+      container-type: inline-size;
+    }
+    .breakdown-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 760px) {
+      .breakdown-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .code-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+      display: grid;
+      gap: 2px;
+    }
+    .code-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .code-line-btn {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px var(--space-sm);
+      min-height: 36px;
+      align-items: baseline;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line-btn.interactive-line {
+      cursor: pointer;
+    }
+    .code-line-btn.interactive-line:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .code-line-btn.selected-line {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .code-line-static {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: 4px var(--space-sm);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .line-num {
+      color: var(--secondary);
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .line-code {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .line-tag {
+      display: inline-block;
+      margin-left: var(--space-xs);
+      font-size: 0.7rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .inspector-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .inspector-snippet {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--primary);
+      overflow-x: auto;
+    }
+
+    /* Interactive Simulators */
+    .lab-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .key-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      gap: var(--space-sm);
+      justify-content: start;
+    }
+    .key-cap {
+      min-height: 52px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .key-cap:hover {
+      border-color: var(--primary);
+    }
+    .key-cap.active-key {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .key-spacer {
+      visibility: hidden;
+    }
+
+    /* Visual SVG Stage */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: block;
+    }
+    .constraint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .constraint-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+    .constraint-toggle.frozen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Diagnostic Debugging Lab */
+    .debug-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .debug-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .debug-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .symptom-box {
+      background: var(--amber-tint);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .choice-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .choice-btn.choice-correct {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .choice-btn.choice-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.ok {
+      background: var(--sage-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .feedback-box.bad {
+      background: var(--error-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    details.fix-drawer {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.fix-drawer summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      list-style: none;
+    }
+    details.fix-drawer summary::after {
+      content: "+";
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    details.fix-drawer[open] summary::after {
+      content: "\2212";
+    }
+    details.fix-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Section */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card.hidden-card {
+      display: none;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Short Answer Scratchpad */
+    .drill-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .keyword-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .kw-badge {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .kw-badge.matched {
+      background: var(--sage-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--tertiary);
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .panel, .concept-card, .debug-card, .quiz-card {
+        padding: var(--space-md);
+      }
+      .constraint-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Study Readiness -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="hero-title-group">
+          <span class="data-label">PGAS 11.47200 &middot; Create with Code 6.0 (Lessons 1.1–3.3)</span>
+          <h1>Unity C# Semester 1 Exam Prep</h1>
+          <p class="hero-lede">
+            An interactive review portal for player input, camera tracking, prefabs, spawning, physics jumps, script communication, and animation. Inspect every C# line, test live simulations, fix broken scripts, and check your readiness.
+          </p>
+          <div class="integrity-note">
+            Original practice scenarios and diagnostic drills — built for concept mastery without exam spoilers.
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Reset Study Progress
+          </button>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Study sections">
+        <a class="jump-link" href="#unit-1">Unit 1: Control &amp; Camera</a>
+        <a class="jump-link" href="#unit-2">Unit 2: Prefabs &amp; Triggers</a>
+        <a class="jump-link" href="#unit-3">Unit 3: Physics &amp; Signals</a>
+        <a class="jump-link" href="#debug-lab">Debug Lab (5 Bugs)</a>
+        <a class="jump-link" href="#practice-quiz">Practice Quiz (10 Qs)</a>
+        <a class="jump-link" href="#concept-drills">Short-Answer Drills</a>
+      </nav>
+
+      <section class="readiness-grid" aria-label="Study readiness metrics">
+        <div class="metric-tile">
+          <span class="data-label">Units Reviewed</span>
+          <span class="metric-value" id="kpi-units">0 / 3</span>
+          <span class="metric-delta neutral" id="kpi-units-note">Mark each unit complete below</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Code Lines Inspected</span>
+          <span class="metric-value" id="kpi-lines">0 / 17</span>
+          <span class="metric-delta neutral" id="kpi-lines-note">Click highlighted C# lines</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Debug Lab Fixed</span>
+          <span class="metric-value" id="kpi-debug">0 / 5</span>
+          <span class="metric-delta neutral" id="kpi-debug-note">Diagnose broken scripts</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Practice Quiz Score</span>
+          <span class="metric-value" id="kpi-quiz">0 / 10</span>
+          <span class="metric-delta neutral" id="kpi-quiz-note">Instant concept feedback</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- UNIT 1 -->
+    <section class="study-section" id="unit-1">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Unit 1 &middot; Lessons 1.1–1.4</span>
+          <h2>Player Input, Frame Timing, and Camera Tracking</h2>
+        </div>
+        <button type="button" class="unit-check-btn" id="unit-btn-1" onclick="toggleUnitComplete(1)">
+          Mark Unit 1 Reviewed
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <span class="status-chip">Lesson 1.3 &middot; Movement</span>
+          <h3>Per-Second Movement with Time.deltaTime</h3>
+          <p>
+            <code class="inline-code">Update()</code> runs once per rendered frame. Multiplying velocity by <code class="inline-code">Time.deltaTime</code> (seconds elapsed since the previous frame) converts “units per frame” into “units per second,” keeping motion identical on 30 FPS laptops and 144 FPS desktops.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 1.3 &middot; Camera</span>
+          <h3>LateUpdate &amp; Relative Camera Offsets</h3>
+          <p>
+            <code class="inline-code">LateUpdate()</code> runs every frame immediately after all <code class="inline-code">Update()</code> methods finish. Placing camera follow code inside <code class="inline-code">LateUpdate()</code> guarantees the player moves first and the camera snaps to <code class="inline-code">target.position + offset</code> with zero jitter.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 1.4 &middot; Input System</span>
+          <h3>InputAction &amp; ReadValue&lt;Vector2&gt;()</h3>
+          <p>
+            In Unity 6’s Input System, an <code class="inline-code">InputAction</code> stays silent until <code class="inline-code">.Enable()</code> is called in <code class="inline-code">Start()</code>. A 2D composite returns a <code class="inline-code">Vector2(x, y)</code> where horizontal keys drive <code class="inline-code">x</code> and vertical keys drive <code class="inline-code">y</code>.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="warn-chip">Editor Safety &middot; Scope</span>
+          <h3>Inspector Visibility &amp; Play Mode Edits</h3>
+          <p>
+            Only <code class="inline-code">public</code> fields (or <code class="inline-code">[SerializeField]</code> fields) appear in the Inspector; <code class="inline-code">private</code> variables stay hidden in code. Any Inspector value tweaked while Play Mode is active resets the moment you exit Play Mode.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive C# Breakdown: Unit 1 -->
+      <div class="panel breakdown-wrapper">
+        <div class="code-header-bar">
+          <div>
+            <span class="data-label">Interactive C# Breakdown &middot; Unit 1</span>
+            <h3>Hovercraft &amp; Chase Camera Scripts</h3>
+          </div>
+          <span class="data-label">Click any cyan line to inspect</span>
+        </div>
+        <div class="breakdown-layout">
+          <div class="code-well" id="code-well-u1" aria-label="Unit 1 interactive C# code"></div>
+          <aside class="inspector-box" id="inspector-u1" aria-live="polite">
+            <span class="data-label">Line Inspector</span>
+            <h3>Select a highlighted line</h3>
+            <p class="muted">Click any numbered line with an inspection marker on the left to examine how Unity executes it and what mistakes to watch for.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Unit 1 Mini-Labs: DeltaTime + Input Vector -->
+      <div class="lab-split">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Interactive Simulation &middot; Lesson 1.3</span>
+            <h3>Frame-Rate Independence Lab</h3>
+            <p class="muted" style="font-size: 0.92rem;">Compare how far a craft travels in 1 second at different frame rates with and without <code class="inline-code">Time.deltaTime</code>.</p>
+          </div>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1; min-width: 140px;">
+              <label class="data-label" for="fps-select">Simulated Frame Rate</label>
+              <div class="control-row" id="fps-select">
+                <button type="button" class="btn-secondary active-chip" id="fps-btn-30" onclick="setSimFps(30)">30 FPS</button>
+                <button type="button" class="btn-secondary" id="fps-btn-60" onclick="setSimFps(60)">60 FPS</button>
+                <button type="button" class="btn-secondary" id="fps-btn-120" onclick="setSimFps(120)">120 FPS</button>
+              </div>
+            </div>
+            <div class="control-group" style="flex: 1; min-width: 160px;">
+              <label class="data-label" for="speed-slider">Craft Speed: <span id="speed-readout">8</span> u/s</label>
+              <input class="range-input" id="speed-slider" type="range" min="2" max="15" value="8" oninput="updateDeltaSim(this.value)">
+            </div>
+          </div>
+          <svg class="svg-stage" viewBox="0 0 460 155" role="img" aria-label="Comparison bar chart of distance moved per second with and without Time.deltaTime">
+            <text x="14" y="24" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">WITHOUT Time.deltaTime (units/frame * FPS)</text>
+            <rect x="14" y="34" width="432" height="22" rx="4" fill="var(--surface-container-high)"/>
+            <rect id="bar-no-dt" x="14" y="34" width="120" height="22" rx="4" fill="var(--data-4)"/>
+            <text id="label-no-dt" x="22" y="49" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">240 units/sec</text>
+
+            <text x="14" y="88" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">WITH Time.deltaTime (speed * deltaTime * FPS)</text>
+            <rect x="14" y="98" width="432" height="22" rx="4" fill="var(--surface-container-high)"/>
+            <rect id="bar-with-dt" x="14" y="98" width="60" height="22" rx="4" fill="var(--data-1)"/>
+            <text id="label-with-dt" x="22" y="113" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">8.0 units/sec</text>
+
+            <text id="dt-step-note" x="14" y="142" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11">deltaTime = 0.0333s per frame at 30 FPS — distance stays constant!</text>
+          </svg>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Interactive Explorer &middot; Lesson 1.4</span>
+            <h3>2D Input Composite Inspector</h3>
+            <p class="muted" style="font-size: 0.92rem;">Toggle directional keys to inspect what <code class="inline-code">moveAction.ReadValue&lt;Vector2&gt;()</code> outputs.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center;">
+            <div class="key-pad" role="group" aria-label="WASD directional input simulator">
+              <div class="key-spacer"></div>
+              <button type="button" class="key-cap" id="key-w" onclick="togglePadKey('w')">W</button>
+              <div class="key-spacer"></div>
+              <button type="button" class="key-cap" id="key-a" onclick="togglePadKey('a')">A</button>
+              <button type="button" class="key-cap" id="key-s" onclick="togglePadKey('s')">S</button>
+              <button type="button" class="key-cap" id="key-d" onclick="togglePadKey('d')">D</button>
+            </div>
+            <div style="display: grid; gap: var(--space-xs); flex: 1; min-width: 180px;">
+              <span class="data-label">moveInput Value</span>
+              <div class="inspector-snippet" id="vec2-output">Vector2(0, 0)</div>
+              <p class="muted" id="vec2-explain" style="font-size: 0.9rem;">No keys held. Both <code class="inline-code">x</code> and <code class="inline-code">y</code> axes read zero.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="study-section" id="unit-2">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Unit 2 &middot; Lessons 2.1–2.4</span>
+          <h2>Arena Boundaries, Prefabs, Random Spawning, and Triggers</h2>
+        </div>
+        <button type="button" class="unit-check-btn" id="unit-btn-2" onclick="toggleUnitComplete(2)">
+          Mark Unit 2 Reviewed
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <span class="status-chip">Lesson 2.1 &middot; Clamping</span>
+          <h3>Keeping the Player Inside Bounds</h3>
+          <p>
+            Check <code class="inline-code">if (transform.position.x &gt; boundaryX)</code> and reassign <code class="inline-code">new Vector3(boundaryX, transform.position.y, transform.position.z)</code>. Reusing current <code class="inline-code">y</code> and <code class="inline-code">z</code> prevents snapping height or depth to zero.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 2.2 &middot; Templates</span>
+          <h3>Prefabs vs Scene Clones</h3>
+          <p>
+            An Original Prefab lives in the <strong>Project window</strong> with all its components and scripts intact so <code class="inline-code">Instantiate()</code> can spawn fresh copies at runtime. Calling <code class="inline-code">Destroy(gameObject)</code> deletes only that single clone in the Hierarchy—never the Project prefab.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 2.3 &middot; Arrays</span>
+          <h3>Random.Range &amp; Zero-Indexed Arrays</h3>
+          <p>
+            With integers, <code class="inline-code">Random.Range(0, array.Length)</code> includes <code class="inline-code">0</code> and excludes <code class="inline-code">array.Length</code>. A 4-item array has valid indices <code class="inline-code">0, 1, 2, 3</code>—index <code class="inline-code">4</code> would throw an out-of-bounds error!
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 2.4 &middot; Timing &amp; Triggers</span>
+          <h3>InvokeRepeating &amp; OnTriggerEnter</h3>
+          <p>
+            <code class="inline-code">InvokeRepeating("SpawnWave", delay, interval)</code> waits <code class="inline-code">delay</code> seconds before the first call, then repeats every <code class="inline-code">interval</code> seconds. When colliders have <strong>Is Trigger</strong> checked, objects pass through and Unity invokes <code class="inline-code">OnTriggerEnter(Collider other)</code>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive C# Breakdown: Unit 2 -->
+      <div class="panel breakdown-wrapper">
+        <div class="code-header-bar">
+          <div>
+            <span class="data-label">Interactive C# Breakdown &middot; Unit 2</span>
+            <h3>Asteroid Spawner &amp; Shield Trigger Scripts</h3>
+          </div>
+          <span class="data-label">Click any cyan line to inspect</span>
+        </div>
+        <div class="breakdown-layout">
+          <div class="code-well" id="code-well-u2" aria-label="Unit 2 interactive C# code"></div>
+          <aside class="inspector-box" id="inspector-u2" aria-live="polite">
+            <span class="data-label">Line Inspector</span>
+            <h3>Select a highlighted line</h3>
+            <p class="muted">Inspect array indexing, <code class="inline-code">InvokeRepeating</code> arguments, boundary clamping, and trigger collision signatures.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Unit 2 Mini-Lab: Random.Range + InvokeRepeating Timeline -->
+      <div class="lab-split">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Interactive Explorer &middot; Lesson 2.3</span>
+            <h3>Array Index &amp; Random.Range Tester</h3>
+            <p class="muted" style="font-size: 0.92rem;">Pick an array length and test <code class="inline-code">Random.Range(0, enemyPrefabs.Length)</code>.</p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn-secondary active-chip" id="arr-btn-3" onclick="setArrayLen(3)">Length = 3</button>
+            <button type="button" class="btn-secondary" id="arr-btn-4" onclick="setArrayLen(4)">Length = 4</button>
+            <button type="button" class="btn-secondary" id="arr-btn-5" onclick="setArrayLen(5)">Length = 5</button>
+            <button type="button" class="btn-primary" onclick="rollRandomIndex()">Roll Random.Range</button>
+          </div>
+          <div id="array-slots" style="display: flex; flex-wrap: wrap; gap: var(--space-sm);"></div>
+          <p class="muted" id="array-note" style="font-size: 0.9rem;">Valid indices: 0, 1, 2. Upper bound (3) is excluded.</p>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Interactive Timeline &middot; Lesson 2.4</span>
+            <h3>InvokeRepeating Schedule Visualizer</h3>
+            <p class="muted" style="font-size: 0.92rem;">Adjust <code class="inline-code">initialWait</code> and <code class="inline-code">waveInterval</code> to see exact spawn times.</p>
+          </div>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1; min-width: 140px;">
+              <label class="data-label" for="delay-slider">initialWait (arg 2): <span id="delay-readout">3.0</span>s</label>
+              <input class="range-input" id="delay-slider" type="range" min="0.5" max="4.0" step="0.5" value="3.0" oninput="updateInvokeTimeline()">
+            </div>
+            <div class="control-group" style="flex: 1; min-width: 140px;">
+              <label class="data-label" for="interval-slider">waveInterval (arg 3): <span id="interval-readout">2.0</span>s</label>
+              <input class="range-input" id="interval-slider" type="range" min="1.0" max="3.5" step="0.5" value="2.0" oninput="updateInvokeTimeline()">
+            </div>
+          </div>
+          <svg class="svg-stage" id="invoke-svg" viewBox="0 0 460 110" role="img" aria-label="Timeline of InvokeRepeating spawn events from 0 to 12 seconds"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="study-section" id="unit-3">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Unit 3 &middot; Lessons 3.1–3.3</span>
+          <h2>Physics Jumping, Script Communication, and Animation</h2>
+        </div>
+        <button type="button" class="unit-check-btn" id="unit-btn-3" onclick="toggleUnitComplete(3)">
+          Mark Unit 3 Reviewed
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <span class="status-chip">Lesson 3.1 &middot; Physics</span>
+          <h3>AddForce(Impulse) &amp; Gravity Modifier</h3>
+          <p>
+            Unlike <code class="inline-code">transform.Translate</code> (which teleports coordinates every frame), <code class="inline-code">Rigidbody.AddForce(..., ForceMode.Impulse)</code> delivers an instant push and lets Unity physics plus <code class="inline-code">Physics.gravity *= gravityModifier</code> curve the fall naturally.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 3.1 &middot; Constraints</span>
+          <h3>Freezing Everything Except Y Position</h3>
+          <p>
+            Freezing X &amp; Z position plus X, Y, &amp; Z rotation prevents obstacles from tipping or pushing your runner sideways—while leaving <strong>Y Position unfrozen</strong> so the character can still jump up and land!
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 3.2 &middot; Messaging</span>
+          <h3>Script Communication &amp; Tags</h3>
+          <p>
+            Scripts talk to each other using <code class="inline-code">GameObject.Find("Hero").GetComponent&lt;HeroController&gt;()</code>. Inside <code class="inline-code">OnCollisionEnter</code>, <code class="inline-code">collision.gameObject.CompareTag("Hazard")</code> only succeeds if the tag exists and is assigned in the Inspector.
+          </p>
+        </article>
+        <article class="concept-card">
+          <span class="status-chip">Lesson 3.3 &middot; State &amp; Anim</span>
+          <h3>Boolean NOT (!) &amp; Animator Parameters</h3>
+          <p>
+            In <code class="inline-code">if (jumpAction.triggered &amp;&amp; isGrounded &amp;&amp; !hasCrashed)</code>, the <code class="inline-code">!</code> flips the boolean so jumping works only while <code class="inline-code">hasCrashed</code> is false. When crashing, <code class="inline-code">heroAnim.SetBool("Crash_b", true)</code> triggers the transition.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive C# Breakdown: Unit 3 -->
+      <div class="panel breakdown-wrapper">
+        <div class="code-header-bar">
+          <div>
+            <span class="data-label">Interactive C# Breakdown &middot; Unit 3</span>
+            <h3>Hero Physics &amp; Conveyor Communication Scripts</h3>
+          </div>
+          <span class="data-label">Click any cyan line to inspect</span>
+        </div>
+        <div class="breakdown-layout">
+          <div class="code-well" id="code-well-u3" aria-label="Unit 3 interactive C# code"></div>
+          <aside class="inspector-box" id="inspector-u3" aria-live="polite">
+            <span class="data-label">Line Inspector</span>
+            <h3>Select a highlighted line</h3>
+            <p class="muted">Inspect <code class="inline-code">ForceMode.Impulse</code>, <code class="inline-code">GetComponent</code> communication, <code class="inline-code">CompareTag</code>, and Animator <code class="inline-code">SetBool</code> calls.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Unit 3 Mini-Lab: Jump Arc + Constraints -->
+      <div class="lab-split">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Physics Arc Visualizer &middot; Lesson 3.1</span>
+            <h3>AddForce(Impulse) vs Gravity Modifier</h3>
+            <p class="muted" style="font-size: 0.92rem;">See how <code class="inline-code">Physics.gravity *= gravityModifier</code> sharpens the landing arc compared to direct linear translation.</p>
+          </div>
+          <div class="control-group">
+            <label class="data-label" for="grav-slider">gravityModifier: <span id="grav-readout">2.0</span>x</label>
+            <input class="range-input" id="grav-slider" type="range" min="1.0" max="3.5" step="0.5" value="2.0" oninput="updateJumpArc(this.value)">
+          </div>
+          <svg class="svg-stage" id="jump-svg" viewBox="0 0 460 150" role="img" aria-label="Jump trajectory parabola vs linear translation"></svg>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="data-label">Rigidbody Inspector Lab &middot; Lesson 3.1</span>
+            <h3>Constraint Matrix</h3>
+            <p class="muted" style="font-size: 0.92rem;">Toggle Freeze checkboxes on a side-runner’s Rigidbody to test jump ability and stability.</p>
+          </div>
+          <div>
+            <span class="data-label" style="display: block; margin-bottom: 6px;">Freeze Position</span>
+            <div class="constraint-grid">
+              <button type="button" class="constraint-toggle frozen" id="c-px" onclick="toggleConstraint('px')">X: Frozen</button>
+              <button type="button" class="constraint-toggle" id="c-py" onclick="toggleConstraint('py')">Y: Free</button>
+              <button type="button" class="constraint-toggle frozen" id="c-pz" onclick="toggleConstraint('pz')">Z: Frozen</button>
+            </div>
+          </div>
+          <div>
+            <span class="data-label" style="display: block; margin-bottom: 6px;">Freeze Rotation</span>
+            <div class="constraint-grid">
+              <button type="button" class="constraint-toggle frozen" id="c-rx" onclick="toggleConstraint('rx')">X: Frozen</button>
+              <button type="button" class="constraint-toggle frozen" id="c-ry" onclick="toggleConstraint('ry')">Y: Frozen</button>
+              <button type="button" class="constraint-toggle frozen" id="c-rz" onclick="toggleConstraint('rz')">Z: Frozen</button>
+            </div>
+          </div>
+          <div class="feedback-box ok" id="constraint-status">
+            <strong>Optimal Runner Setup:</strong> Y position is free so jumping works, while X/Z position and all rotations stay locked against obstacle knockback.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNOSTIC DEBUGGING LAB -->
+    <section class="study-section" id="debug-lab">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Diagnostic Lab &middot; Practice Debugging</span>
+          <h2>Fix Five Broken Unity Scripts</h2>
+          <p class="muted">Read each Play Mode symptom, spot the bug in the snippet, test your diagnosis, and open the collapsible fix explanation.</p>
+        </div>
+      </div>
+
+      <div class="debug-list" id="debug-container"></div>
+    </section>
+
+    <!-- SELF-ASSESSMENT PRACTICE QUIZ -->
+    <section class="study-section" id="practice-quiz">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Self-Assessment &middot; Instant Feedback</span>
+          <h2>Practice Concept Quiz (10 Original Questions)</h2>
+          <p class="muted">Fresh scenarios covering Units 1–3 with immediate misconception feedback.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter quiz by unit">
+          <button type="button" class="btn-secondary active-chip" id="qfilter-all" onclick="filterQuiz('all')">All Units</button>
+          <button type="button" class="btn-secondary" id="qfilter-1" onclick="filterQuiz('1')">Unit 1</button>
+          <button type="button" class="btn-secondary" id="qfilter-2" onclick="filterQuiz('2')">Unit 2</button>
+          <button type="button" class="btn-secondary" id="qfilter-3" onclick="filterQuiz('3')">Unit 3</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <!-- SHORT-ANSWER CONCEPT DRILLS -->
+    <section class="study-section" id="concept-drills">
+      <div class="section-header">
+        <div class="section-title-block">
+          <span class="data-label">Written Synthesis &middot; Self-Check</span>
+          <h2>Short-Answer Concept Drills</h2>
+          <p class="muted">Practice explaining Unity mechanics in complete sentences. Watch the required technical term badges light up as you write, then check your response against the rubric.</p>
+        </div>
+      </div>
+
+      <div class="lab-split">
+        <article class="panel" style="display: grid; gap: var(--space-md);">
+          <span class="data-label">Drill 1 &middot; Script Communication Chain</span>
+          <h3>Stopping a Level When a Drone Hits a Laser Gate</h3>
+          <p style="font-size: 0.95rem;">
+            Imagine a side-scrolling drone game where a <code class="inline-code">LaserGate</code> collision ends the run and tells both <code class="inline-code">BackgroundTrack</code> and <code class="inline-code">DroneSpawner</code> to stop. Explain step by step how the scripts coordinate using all four key terms below.
+          </p>
+          <div class="keyword-strip" id="kw-strip-1">
+            <span class="kw-badge" data-kw="oncollisionenter">OnCollisionEnter</span>
+            <span class="kw-badge" data-kw="comparetag">CompareTag</span>
+            <span class="kw-badge" data-kw="getcomponent">GetComponent</span>
+            <span class="kw-badge" data-kw="isactive">isRunActive / gameOver</span>
+          </div>
+          <div>
+            <label class="data-label" for="drill-input-1" style="display: block; margin-bottom: 6px;">Your Practice Explanation</label>
+            <textarea class="drill-textarea" id="drill-input-1" placeholder="Write your step-by-step explanation here…" oninput="handleDrillInput(1, this.value)"></textarea>
+          </div>
+          <details class="fix-drawer">
+            <summary>Reveal Self-Check Rubric</summary>
+            <div class="drawer-body">
+              <p><strong>1. Collision Trigger:</strong> <code class="inline-code">OnCollisionEnter(Collision col)</code> fires on the drone script when it hits an object.</p>
+              <p><strong>2. Tag Check:</strong> <code class="inline-code">col.gameObject.CompareTag("LaserGate")</code> confirms it hit a hazard rather than the floor, then flips the boolean state (e.g., <code class="inline-code">isRunActive = false;</code> or <code class="inline-code">gameOver = true;</code>).</p>
+              <p><strong>3. Script Reference:</strong> In <code class="inline-code">Start()</code>, <code class="inline-code">BackgroundTrack</code> and <code class="inline-code">DroneSpawner</code> locate the drone via <code class="inline-code">GameObject.Find("Drone").GetComponent&lt;DroneController&gt;()</code>.</p>
+              <p><strong>4. Guard Condition:</strong> Both helper scripts only scroll or <code class="inline-code">Instantiate</code> while the run is still active, so movement and spawning halt immediately.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="panel" style="display: grid; gap: var(--space-md);">
+          <span class="data-label">Drill 2 &middot; Movement vs Physics</span>
+          <h3>Direct Translation vs Rigidbody Impulse</h3>
+          <p style="font-size: 0.95rem;">
+            Compare moving a spaceship forward with <code class="inline-code">transform.Translate</code> against launching a character upward with <code class="inline-code">AddForce(..., ForceMode.Impulse)</code>. Explain how each moves the GameObject and why physics impulse fits jumping better.
+          </p>
+          <div class="keyword-strip" id="kw-strip-2">
+            <span class="kw-badge" data-kw="translate">transform.Translate</span>
+            <span class="kw-badge" data-kw="rigidbody">Rigidbody</span>
+            <span class="kw-badge" data-kw="addforce">AddForce</span>
+            <span class="kw-badge" data-kw="gravity">gravity</span>
+          </div>
+          <div>
+            <label class="data-label" for="drill-input-2" style="display: block; margin-bottom: 6px;">Your Practice Explanation</label>
+            <textarea class="drill-textarea" id="drill-input-2" placeholder="Write your comparison here…" oninput="handleDrillInput(2, this.value)"></textarea>
+          </div>
+          <details class="fix-drawer">
+            <summary>Reveal Self-Check Rubric</summary>
+            <div class="drawer-body">
+              <p><strong>1. Direct Positioning:</strong> <code class="inline-code">transform.Translate</code> directly shifts an object’s <code class="inline-code">Transform</code> coordinates by a set amount each frame without using forces or mass.</p>
+              <p><strong>2. Physics Simulation:</strong> <code class="inline-code">AddForce</code> pushes the object’s <code class="inline-code">Rigidbody</code> (fetched via <code class="inline-code">GetComponent&lt;Rigidbody&gt;()</code>), letting Unity’s physics engine compute velocity and acceleration.</p>
+              <p><strong>3. Why It Suits Jumps:</strong> After the single upward <code class="inline-code">ForceMode.Impulse</code> push, scene <code class="inline-code">gravity</code> smoothly decelerates the character and pulls them down in a natural parabolic arc—whereas <code class="inline-code">Translate</code> would require manually coding the rise and fall math.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <span>Prepared for PGAS 11.47200 Semester 1 Review &middot; Aligned with Unity Create with Code 6.0 (Lessons 1.1–3.3).</span>
+      <span class="data-label" id="persist-status">Progress auto-saved locally in workspace</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* --- Study Data (Original Scenarios, Zero Verbatim Exam Copies) --- */
+    const CODE_UNITS = {
+      u1: {
+        filename: `RoverController.cs + ChaseCam.cs`,
+        lines: [
+          { num: 1, code: `public float cruiseSpeed = 12.0f;`, id: `u1-1`, title: `Public Inspector Field`, detail: `Declaring cruiseSpeed as public exposes it in the Unity Inspector so designers can tune speed without editing C#. Remember: tweaking this value during Play Mode resets as soon as Play Mode stops.` },
+          { num: 2, code: `private InputAction moveAction;`, id: `u1-2`, title: `Private Field Visibility`, detail: `Private variables are hidden from the Inspector and managed inside code. Unity 6 scripts store InputAction references privately and initialize or enable them in Start().` },
+          { num: 3, code: `void Start() { moveAction.Enable(); }`, id: `u1-3`, title: `Enabling the InputAction`, detail: `Every InputAction must call .Enable() before it can report key presses. Forgetting Enable() is a classic reason why a character refuses to move in Play Mode.` },
+          { num: 4, code: `Vector2 moveInput = moveAction.ReadValue<Vector2>();`, id: `u1-4`, title: `Reading a 2D Vector Composite`, detail: `ReadValue<Vector2>() reads a 2D directional composite: Left/Right (A/D) maps to x (-1 to +1) and Down/Up (S/W) maps to y (-1 to +1). Holding only W outputs (0, 1).` },
+          { num: 5, code: `transform.Translate(Vector3.forward * Time.deltaTime * cruiseSpeed * moveInput.y);`, id: `u1-5`, title: `Frame-Rate Independent Motion`, detail: `Multiplying by Time.deltaTime (seconds since the last frame) converts movement from units-per-frame into units-per-second, ensuring equal speed on 30 FPS and 144 FPS screens.` },
+          { num: 6, code: `private Vector3 camOffset = new Vector3(0, 6, -9);`, id: `u1-6`, title: `Relative Camera Offset`, detail: `Adding (0, 6, -9) to the rover’s position keeps the camera 6 units above (+Y) and 9 units behind (-Z) the rover rather than locking it to a fixed world coordinate.` },
+          { num: 7, code: `void LateUpdate() { transform.position = rover.transform.position + camOffset; }`, id: `u1-7`, title: `Why LateUpdate Eliminates Jitter`, detail: `LateUpdate() runs every frame strictly after all Update() calls finish. The rover updates its position first, then the camera snaps cleanly behind it in the same frame.` }
+        ]
+      },
+      u2: {
+        filename: `WaveSpawner.cs + ShieldTrigger.cs`,
+        lines: [
+          { num: 1, code: `if (transform.position.x > laneLimit) { transform.position = new Vector3(laneLimit, transform.position.y, transform.position.z); }`, id: `u2-1`, title: `Clamping While Preserving Y & Z`, detail: `When the player crosses +laneLimit, x is clamped back to laneLimit while transform.position.y and .z are copied so the object stays at its exact height and depth.` },
+          { num: 2, code: `int prefabIndex = Random.Range(0, asteroidPrefabs.Length);`, id: `u2-2`, title: `Integer Random.Range Upper Bound`, detail: `For integers, Random.Range(min, max) includes min and excludes max. If asteroidPrefabs holds 4 items, Length is 4, so valid returned values are 0, 1, 2, or 3.` },
+          { num: 3, code: `InvokeRepeating("SpawnWave", 3.0f, 2.5f);`, id: `u2-3`, title: `InvokeRepeating Parameter Order`, detail: `Argument 1 is the method name string, argument 2 (3.0f) is the initial wait before the first spawn, and argument 3 (2.5f) is the repeat interval between subsequent spawns.` },
+          { num: 4, code: `Instantiate(asteroidPrefabs[prefabIndex], spawnPos, asteroidPrefabs[prefabIndex].transform.rotation);`, id: `u2-4`, title: `Spawning From an Original Prefab`, detail: `Dragging an asset into the Prefabs folder creates a reusable template with all its scripts intact. Instantiate() spawns scene clones from that template.` },
+          { num: 5, code: `void OnTriggerEnter(Collider other) { Destroy(gameObject); Destroy(other.gameObject); }`, id: `u2-5`, title: `Trigger Collisions vs Solid Collisions`, detail: `When Box Colliders have Is Trigger checked, objects pass through and Unity calls OnTriggerEnter(Collider other) instead of OnCollisionEnter. Destroy(gameObject) removes only the scene clone, never the Project prefab.` }
+        ]
+      },
+      u3: {
+        filename: `HeroController.cs + ConveyorScroll.cs`,
+        lines: [
+          { num: 1, code: `Physics.gravity *= gravityScale;`, id: `u3-1`, title: `Scaling Scene Gravity`, detail: `The *= operator multiplies Unity’s global scene gravity by gravityScale. Setting gravityScale above 1 creates snappier, less floaty platformer jumps.` },
+          { num: 2, code: `if (jumpAction.triggered && isGrounded && !hasCrashed) {`, id: `u3-2`, title: `Guard Conditions & Logical NOT (!)`, detail: `Three conditions must all be true: the jump input fired this frame, the hero is touching the ground, and !hasCrashed (NOT crashed) is true so knocked-out heroes cannot jump.` },
+          { num: 3, code: `heroRb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse); isGrounded = false;`, id: `u3-3`, title: `Instant Impulse & Resetting Ground State`, detail: `ForceMode.Impulse applies the entire upward force at once like a quick launch kick, and setting isGrounded = false immediately blocks mid-air double jumps until landing.` },
+          { num: 4, code: `if (collision.gameObject.CompareTag("Hazard")) { hasCrashed = true; heroAnim.SetBool("Crash_b", true); }`, id: `u3-4`, title: `Tag Checks & Animator Transitions`, detail: `CompareTag("Hazard") checks a tag that must first be created and assigned in the Inspector. Setting "Crash_b" to true triggers the Animator Controller transition to the crash clip.` },
+          { num: 5, code: `heroScript = GameObject.Find("Hero").GetComponent<HeroController>();`, id: `u3-5`, title: `Cross-Script Communication`, detail: `Other scripts like ConveyorScroll.cs locate the active "Hero" GameObject by exact name and grab its HeroController component so they can read heroScript.hasCrashed.` }
+        ]
+      }
+    };
+
+    const DEBUG_CHALLENGES = [
+      {
+        id: `dbg-1`,
+        unit: `Unit 1 · Lesson 1.4`,
+        title: `Challenge 1: Unresponsive Hovercraft Controls`,
+        symptom: `You press Play and hold W, A, S, or D, but the hovercraft sits completely still. No Console errors appear.`,
+        code: [
+          `public float thrust = 14f;`,
+          `private InputAction steerAction;`,
+          `void Start() {`,
+          `    // Forgot to initialize / enable input`,
+          `}`,
+          `void Update() {`,
+          `    Vector2 input = steerAction.ReadValue<Vector2>();`,
+          `    transform.Translate(Vector3.forward * Time.deltaTime * thrust * input.y);`,
+          `}`
+        ],
+        options: [
+          { letter: `A`, text: `Move transform.Translate into LateUpdate() so input runs after physics.` },
+          { letter: `B`, text: `Call steerAction.Enable(); inside Start() so the InputAction begins listening.` },
+          { letter: `C`, text: `Remove Time.deltaTime because it shrinks input.y to zero.` },
+          { letter: `D`, text: `Change steerAction from private to public so Unity automatically enables it.` }
+        ],
+        correct: `B`,
+        whyRight: `In Unity’s Input System, an InputAction ignores all key presses until .Enable() is called—typically inside Start().`,
+        whyWrong: {
+          A: `LateUpdate() changes frame execution order (used for cameras), not whether an InputAction is enabled.`,
+          C: `Time.deltaTime is around 0.016s at 60 FPS—small, not zero, and necessary for per-second speed.`,
+          D: `Making an InputAction public lets you bind keys in the Inspector, but scripts still must call Enable() unless using an InputActionAsset wrapper.`
+        },
+        fixCode: `void Start() {\n    steerAction.Enable();\n}`
+      },
+      {
+        id: `dbg-2`,
+        unit: `Unit 2 · Lesson 2.4`,
+        title: `Challenge 2: Ghost Energy Gems`,
+        symptom: `Both the player ship and EnergyGem prefabs have Box Colliders with Is Trigger checked. When the ship flies through a gem, it passes straight through and nothing is collected or destroyed.`,
+        code: [
+          `void OnCollisionEnter(Collision other) {`,
+          `    Destroy(gameObject);`,
+          `    Destroy(other.gameObject);`,
+          `}`
+        ],
+        options: [
+          { letter: `A`, text: `Change OnCollisionEnter(Collision other) to OnTriggerEnter(Collider other).` },
+          { letter: `B`, text: `Enable Use Gravity on the EnergyGem Rigidbody.` },
+          { letter: `C`, text: `Move both Destroy lines into Start() so they trigger immediately.` },
+          { letter: `D`, text: `Change Destroy(other.gameObject) to Destroy(other).` }
+        ],
+        correct: `A`,
+        whyRight: `Colliders marked Is Trigger pass through each other and fire OnTriggerEnter(Collider other) rather than OnCollisionEnter(Collision).`,
+        whyWrong: {
+          B: `Gravity affects falling motion, not whether a trigger callback is invoked.`,
+          C: `Putting Destroy in Start() would delete the gem the instant it spawns, before any pickup occurs.`,
+          D: `Destroy(other) destroys only the Collider component—and the method still never runs because Is Trigger skips OnCollisionEnter.`
+        },
+        fixCode: `void OnTriggerEnter(Collider other) {\n    Destroy(gameObject);\n    Destroy(other.gameObject);\n}`
+      },
+      {
+        id: `dbg-3`,
+        unit: `Unit 3 · Lesson 3.1`,
+        title: `Challenge 3: Infinite Jet-Boot Jumps`,
+        symptom: `The runner jumps off the floor properly, but tapping Space repeatedly in mid-air sends the character flying infinitely high into the sky.`,
+        code: [
+          `void Update() {`,
+          `    if (jumpAction.triggered && isGrounded) {`,
+          `        playerRb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse);`,
+          `    }`,
+          `}`,
+          `void OnCollisionEnter(Collision col) {`,
+          `    if (col.gameObject.CompareTag("Floor")) { isGrounded = true; }`,
+          `}`
+        ],
+        options: [
+          { letter: `A`, text: `Change && to || inside the jump if-statement.` },
+          { letter: `B`, text: `Change ForceMode.Impulse to ForceMode.Force.` },
+          { letter: `C`, text: `Add isGrounded = false; inside the jump if-statement right after AddForce.` },
+          { letter: `D`, text: `Move the jump if-statement out of Update() and into Start().` }
+        ],
+        correct: `C`,
+        whyRight: `isGrounded starts true and nothing sets it back to false when leaving the ground, so the condition stays true in mid-air until you reset isGrounded = false; on takeoff.`,
+        whyWrong: {
+          A: `Using || (OR) makes it even easier to double-jump whenever either condition is true.`,
+          B: `ForceMode.Force changes push strength, not the boolean ground check.`,
+          D: `Start() runs only once when the scene loads, so the player could never jump during gameplay.`
+        },
+        fixCode: `if (jumpAction.triggered && isGrounded) {\n    playerRb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse);\n    isGrounded = false;\n}`
+      },
+      {
+        id: `dbg-4`,
+        unit: `Unit 3 · Lesson 3.2`,
+        title: `Challenge 4: Frozen Conveyor Belt`,
+        symptom: `At the start of the game, the conveyor belt and hazards stand completely still. Only AFTER the hero crashes into a hazard do they suddenly begin scrolling left!`,
+        code: [
+          `void Update() {`,
+          `    if (heroScript.hasCrashed == true) {`,
+          `        transform.Translate(Vector3.left * Time.deltaTime * beltSpeed);`,
+          `    }`,
+          `}`
+        ],
+        options: [
+          { letter: `A`, text: `Change Vector3.left to Vector3.right so it scrolls forward.` },
+          { letter: `B`, text: `Change heroScript.hasCrashed == true to heroScript.hasCrashed == false (or !heroScript.hasCrashed).` },
+          { letter: `C`, text: `Change == true to = true to force the check to succeed.` },
+          { letter: `D`, text: `Move transform.Translate into Start() so it executes on frame one.` }
+        ],
+        correct: `B`,
+        whyRight: `The belt should scroll ONLY while the hero has NOT crashed (hasCrashed == false). Checking == true inverted the game-over logic.`,
+        whyWrong: {
+          A: `Changing direction leaves the inverted condition intact—it would still sit still until crashing.`,
+          C: `A single = assigns true to hasCrashed every frame instead of comparing, locking the hero in a crashed state.`,
+          D: `Start() runs once, so the belt would shift one tiny step and stop forever.`
+        },
+        fixCode: `if (heroScript.hasCrashed == false) {\n    transform.Translate(Vector3.left * Time.deltaTime * beltSpeed);\n}`
+      },
+      {
+        id: `dbg-5`,
+        unit: `Unit 1 & 2 · Mixed`,
+        title: `Challenge 5: Jittery Chase Camera & Missing Tag`,
+        symptom: `Your chase camera stutters when tracking a fast kart, and your landing check CompareTag("Deck") throws a Unity warning that the tag is undefined.`,
+        code: [
+          `// In ChaseCam.cs`,
+          `void Update() { transform.position = kart.transform.position + offset; }`,
+          ``,
+          `// In KartJump.cs`,
+          `if (collision.gameObject.CompareTag("Deck")) { isGrounded = true; }`
+        ],
+        options: [
+          { letter: `A`, text: `Rename ChaseCam’s Update() to LateUpdate(), and create & assign the "Deck" tag to the floor object in the Inspector.` },
+          { letter: `B`, text: `Change LateUpdate() to Start() and remove the quotes around Deck.` },
+          { letter: `C`, text: `Freeze Y position on the kart Rigidbody and make offset public.` },
+          { letter: `D`, text: `Put CompareTag inside LateUpdate() so Unity registers the tag automatically.` }
+        ],
+        correct: `A`,
+        whyRight: `LateUpdate() ensures the camera moves after the kart finishes Update(), eliminating jitter; CompareTag() only checks existing tags, so "Deck" must be added and assigned in the Inspector first.`,
+        whyWrong: {
+          B: `Start() runs only once, freezing the camera at the starting spot, and C# tag strings require quotes.`,
+          C: `Freezing Y position blocks vertical jumping rather than fixing camera timing or tag setup.`,
+          D: `CompareTag() never creates tags at runtime; tags must be registered in the Inspector’s Tag dropdown.`
+        },
+        fixCode: `// In ChaseCam.cs:\nvoid LateUpdate() { transform.position = kart.transform.position + offset; }\n// + Add "Deck" tag in Unity Inspector and assign it to the floor.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        unit: `1`,
+        type: `Multiple Choice`,
+        prompt: `A submarine script moves forward with transform.Translate(Vector3.forward * Time.deltaTime * diveSpeed);. What happens if you remove Time.deltaTime?`,
+        options: [
+          { letter: `A`, text: `The submarine will move at different speeds on computers running at different frame rates.` },
+          { letter: `B`, text: `The submarine will smoothly accelerate faster every second.` },
+          { letter: `C`, text: `The submarine will wait 1 second before moving after Play is pressed.` },
+          { letter: `D`, text: `The submarine will rotate backward instead of moving forward.` }
+        ],
+        correct: `A`,
+        explain: `Without Time.deltaTime, Translate runs once per frame—so a 120 FPS monitor moves the submarine twice as fast as a 60 FPS monitor.`
+      },
+      {
+        id: `q2`,
+        unit: `1`,
+        type: `Multiple Choice`,
+        prompt: `While testing a drone in Play Mode, you change cruiseSpeed from 8 to 20 in the Inspector and it feels great. You stop Play Mode. What is cruiseSpeed now?`,
+        options: [
+          { letter: `A`, text: `20, because Unity automatically saves Inspector tweaks.` },
+          { letter: `B`, text: `8, because changes made during Play Mode are discarded when Play Mode ends.` },
+          { letter: `C`, text: `0, because Play Mode resets all public floats.` },
+          { letter: `D`, text: `28, because Unity adds the Play Mode edit to the original value.` }
+        ],
+        correct: `B`,
+        explain: `Play Mode edits are temporary! That is why Create with Code recommends tinting the Unity Editor during Play Mode as a visual reminder.`
+      },
+      {
+        id: `q3`,
+        unit: `1`,
+        type: `Multiple Choice`,
+        prompt: `In FollowDrone.cs, private Vector3 camOffset = new Vector3(0, 8, -10); is added to drone.transform.position inside LateUpdate(). If the drone drives toward +Z, where does the camera sit?`,
+        options: [
+          { letter: `A`, text: `Fixed at world coordinates (0, 8, -10), never moving with the drone.` },
+          { letter: `B`, text: `8 units below and 10 units ahead of the drone.` },
+          { letter: `C`, text: `8 units above (+Y) and 10 units behind (-Z) the drone.` },
+          { letter: `D`, text: `Rotated 8 degrees upward and 10 degrees left.` }
+        ],
+        correct: `C`,
+        explain: `Adding camOffset to drone.transform.position keeps the camera relative to the drone: +8 on Y (up) and -10 on Z (behind).`
+      },
+      {
+        id: `q4`,
+        unit: `1`,
+        type: `Multiple Choice`,
+        prompt: `A player holds ONLY the Up (W) key on a 2D Vector composite InputAction. What does moveAction.ReadValue<Vector2>() return?`,
+        options: [
+          { letter: `A`, text: `(1, 0)` },
+          { letter: `B`, text: `(-1, 0)` },
+          { letter: `C`, text: `(0, -1)` },
+          { letter: `D`, text: `(0, 1)` }
+        ],
+        correct: `D`,
+        explain: `Up/Down controls the y axis of the Vector2 (Up = +1, Down = -1), while Left/Right controls x. Holding only Up returns (0, 1).`
+      },
+      {
+        id: `q5`,
+        unit: `2`,
+        type: `Multiple Choice`,
+        prompt: `An arena script checks if (transform.position.x > 14) and sets transform.position = new Vector3(14, transform.position.y, transform.position.z);. The player dashes to x = 19, y = 2, z = -5. Where are they placed?`,
+        options: [
+          { letter: `A`, text: `(14, 0, 0)` },
+          { letter: `B`, text: `(14, 2, -5)` },
+          { letter: `C`, text: `(-14, 2, -5)` },
+          { letter: `D`, text: `The player GameObject is destroyed.` }
+        ],
+        correct: `B`,
+        explain: `Because the code reuses transform.position.y and transform.position.z, only x is clamped back to 14—preserving y = 2 and z = -5.`
+      },
+      {
+        id: `q6`,
+        unit: `2`,
+        type: `Multiple Choice`,
+        prompt: `A powerupPrefabs array contains 5 prefabs. You run int idx = Random.Range(0, powerupPrefabs.Length);. Which numbers can idx possibly be?`,
+        options: [
+          { letter: `A`, text: `0, 1, 2, 3, or 4` },
+          { letter: `B`, text: `1, 2, 3, 4, or 5` },
+          { letter: `C`, text: `0, 1, 2, 3, 4, or 5` },
+          { letter: `D`, text: `Any decimal value between 0.0 and 5.0` }
+        ],
+        correct: `A`,
+        explain: `Integer Random.Range is inclusive of the first argument (0) and exclusive of the second (5), returning valid zero-based indices 0 through 4.`
+      },
+      {
+        id: `q7`,
+        unit: `2`,
+        type: `True / False`,
+        prompt: `True or False: Calling Destroy(gameObject); inside a projectile’s out-of-bounds script permanently deletes the Original Prefab asset from the Project window.`,
+        options: [
+          { letter: `T`, text: `True — the prefab must be recreated before spawning again.` },
+          { letter: `F`, text: `False — only that scene clone is destroyed; the Project prefab template remains untouched.` }
+        ],
+        correct: `F`,
+        explain: `Destroy(gameObject) removes only the active instance in the scene Hierarchy. The Spawn Manager can continue instantiating fresh copies from the Project prefab.`
+      },
+      {
+        id: `q8`,
+        unit: `2`,
+        type: `Multiple Choice`,
+        prompt: `In WaveManager.cs, Start() runs InvokeRepeating("LaunchDrone", 4.0f, 1.2f);. What timing occurs when the game begins?`,
+        options: [
+          { letter: `A`, text: `The first drone spawns after 1.2 seconds, then every 4.0 seconds.` },
+          { letter: `B`, text: `Four drones spawn every 1.2 seconds.` },
+          { letter: `C`, text: `The first drone spawns after 4.0 seconds, then one spawns every 1.2 seconds.` },
+          { letter: `D`, text: `Drones spawn every 4.0 seconds and stop automatically after 1.2 minutes.` }
+        ],
+        correct: `C`,
+        explain: `InvokeRepeating(method, startDelay, repeatRate) waits startDelay (4.0s) before the first call and repeats every repeatRate (1.2s) indefinitely.`
+      },
+      {
+        id: `q9`,
+        unit: `3`,
+        type: `True / False`,
+        prompt: `True or False: Checking every Rigidbody Freeze Position and Freeze Rotation box EXCEPT Y Position allows a character to jump while staying upright and aligned on its track.`,
+        options: [
+          { letter: `T`, text: `True — Y Position stays free for vertical jump arcs while X/Z and rotations remain locked.` },
+          { letter: `F`, text: `False — freezing X and Z position completely disables AddForce on the Y axis.` }
+        ],
+        correct: `T`,
+        explain: `Leaving Y Position unfrozen permits vertical movement for jumping and gravity, while freezing X/Z position and all rotations prevents tipping or sideways knockback.`
+      },
+      {
+        id: `q10`,
+        unit: `3`,
+        type: `Multiple Choice`,
+        prompt: `When a character hits a spike trap, PlayerController runs playerAnim.SetBool("Crash_b", true);. What does this statement do?`,
+        options: [
+          { letter: `A`, text: `Creates a brand-new Crash_b parameter inside the Animator Controller.` },
+          { letter: `B`, text: `Deletes the Player’s Animator component.` },
+          { letter: `C`, text: `Updates an existing Crash_b boolean parameter in the Animator so the crash animation transition can play.` },
+          { letter: `D`, text: `Automatically sets every other script’s gameOver variable to true.` }
+        ],
+        correct: `C`,
+        explain: `SetBool updates an already-created parameter inside the Animator Controller, allowing the Animator state machine to transition into the crash animation.`
+      }
+    ];
+
+    /* --- Persistent State --- */
+    let appState = {
+      completedUnits: [],
+      inspectedLines: [],
+      debugAnswers: {},
+      quizAnswers: {},
+      drillText1: ``,
+      drillText2: ``,
+      quizFilter: `all`,
+      simFps: 30,
+      simSpeed: 8,
+      padKeys: { w: false, a: false, s: false, d: false },
+      arrLen: 3,
+      lastRoll: null,
+      gravMod: 2.0,
+      constraints: { px: true, py: false, pz: true, rx: true, ry: true, rz: true }
+    };
+
+    const TOTAL_INSPECTABLE_LINES =
+      CODE_UNITS.u1.lines.length + CODE_UNITS.u2.lines.length + CODE_UNITS.u3.lines.length;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          const statusEl = document.getElementById(`persist-status`);
+          if (statusEl) statusEl.textContent = `Progress saved`;
+        }
+      } catch (e) {
+        /* Safe fallback if running outside host */
+      }
+    }
+
+    function updateKPIs() {
+      const unitsCount = appState.completedUnits.length;
+      const linesCount = appState.inspectedLines.length;
+      let debugSolved = 0;
+      for (const ch of DEBUG_CHALLENGES) {
+        if (appState.debugAnswers[ch.id] === ch.correct) debugSolved++;
+      }
+      let quizCorrect = 0;
+      let quizAttempted = 0;
+      for (const q of QUIZ_QUESTIONS) {
+        if (appState.quizAnswers[q.id]) {
+          quizAttempted++;
+          if (appState.quizAnswers[q.id] === q.correct) quizCorrect++;
+        }
+      }
+
+      const elU = document.getElementById(`kpi-units`);
+      const elUNote = document.getElementById(`kpi-units-note`);
+      if (elU) elU.textContent = `${unitsCount} / 3`;
+      if (elUNote) {
+        elUNote.textContent = unitsCount === 3 ? `All three units reviewed` : `${3 - unitsCount} unit(s) remaining`;
+        elUNote.className = unitsCount === 3 ? `metric-delta` : `metric-delta neutral`;
+      }
+
+      const elL = document.getElementById(`kpi-lines`);
+      const elLNote = document.getElementById(`kpi-lines-note`);
+      if (elL) elL.textContent = `${linesCount} / ${TOTAL_INSPECTABLE_LINES}`;
+      if (elLNote) {
+        elLNote.textContent = linesCount === TOTAL_INSPECTABLE_LINES ? `Every script line inspected` : `Click cyan lines to inspect`;
+        elLNote.className = linesCount > 0 ? `metric-delta` : `metric-delta neutral`;
+      }
+
+      const elD = document.getElementById(`kpi-debug`);
+      const elDNote = document.getElementById(`kpi-debug-note`);
+      if (elD) elD.textContent = `${debugSolved} / ${DEBUG_CHALLENGES.length}`;
+      if (elDNote) {
+        elDNote.textContent = debugSolved === DEBUG_CHALLENGES.length ? `All bugs diagnosed!` : `Fix all 5 broken scripts`;
+        elDNote.className = debugSolved > 0 ? `metric-delta` : `metric-delta neutral`;
+      }
+
+      const elQ = document.getElementById(`kpi-quiz`);
+      const elQNote = document.getElementById(`kpi-quiz-note`);
+      if (elQ) elQ.textContent = `${quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+      if (elQNote) {
+        elQNote.textContent = quizAttempted === 0 ? `Instant concept feedback` : `${quizAttempted} of ${QUIZ_QUESTIONS.length} answered`;
+        elQNote.className = quizCorrect >= 8 ? `metric-delta` : `metric-delta neutral`;
+      }
+
+      [1, 2, 3].forEach((u) => {
+        const btn = document.getElementById(`unit-btn-${u}`);
+        if (!btn) return;
+        const isDone = appState.completedUnits.includes(u);
+        btn.classList.toggle(`done`, isDone);
+        btn.textContent = isDone ? `Unit ${u} Reviewed ✓` : `Mark Unit ${u} Reviewed`;
+      });
+    }
+
+    function toggleUnitComplete(unitNum) {
+      const idx = appState.completedUnits.indexOf(unitNum);
+      if (idx === -1) {
+        appState.completedUnits.push(unitNum);
+      } else {
+        appState.completedUnits.splice(idx, 1);
+      }
+      updateKPIs();
+      saveState();
+    }
+
+    /* --- Render Interactive Code Breakdown Panels --- */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function renderCodeBreakdowns() {
+      [`u1`, `u2`, `u3`].forEach((unitKey) => {
+        const well = document.getElementById(`code-well-${unitKey}`);
+        if (!well) return;
+        const unitData = CODE_UNITS[unitKey];
+        let html = `<div class="code-line-static"><span class="line-num">//</span><span class="line-code">${escapeHtml(unitData.filename)}</span></div>`;
+        for (const ln of unitData.lines) {
+          const isInspected = appState.inspectedLines.includes(ln.id);
+          html += `
+            <button type="button" class="code-line-btn interactive-line" id="btn-${ln.id}" onclick="inspectCodeLine('${unitKey}', '${ln.id}')">
+              <span class="line-num">${ln.num}</span>
+              <span class="line-code">${escapeHtml(ln.code)}<span class="line-tag">${isInspected ? `inspected` : `inspect`}</span></span>
+            </button>
+          `;
+        }
+        well.innerHTML = html;
+      });
+    }
+
+    function inspectCodeLine(unitKey, lineId) {
+      const unitData = CODE_UNITS[unitKey];
+      if (!unitData) return;
+      const lineObj = unitData.lines.find((l) => l.id === lineId);
+      if (!lineObj) return;
+
+      for (const l of unitData.lines) {
+        const b = document.getElementById(`btn-${l.id}`);
+        if (b) b.classList.remove(`selected-line`);
+      }
+      const activeBtn = document.getElementById(`btn-${lineId}`);
+      if (activeBtn) {
+        activeBtn.classList.add(`selected-line`);
+        const tag = activeBtn.querySelector(`.line-tag`);
+        if (tag) tag.textContent = `inspected`;
+      }
+
+      if (!appState.inspectedLines.includes(lineId)) {
+        appState.inspectedLines.push(lineId);
+        updateKPIs();
+        saveState();
+      }
+
+      const box = document.getElementById(`inspector-${unitKey}`);
+      if (box) {
+        box.innerHTML = `
+          <span class="data-label">Line ${lineObj.num} &middot; ${escapeHtml(lineObj.title)}</span>
+          <h3>${escapeHtml(lineObj.title)}</h3>
+          <div class="inspector-snippet">${escapeHtml(lineObj.code)}</div>
+          <p>${escapeHtml(lineObj.detail)}</p>
+        `;
+      }
+    }
+
+    /* --- Unit 1 Simulators --- */
+    function setSimFps(fps) {
+      appState.simFps = fps;
+      [30, 60, 120].forEach((f) => {
+        const btn = document.getElementById(`fps-btn-${f}`);
+        if (btn) btn.classList.toggle(`active-chip`, f === fps);
+      });
+      renderDeltaSim();
+      saveState();
+    }
+
+    function updateDeltaSim(val) {
+      appState.simSpeed = Number(val);
+      renderDeltaSim();
+      saveState();
+    }
+
+    function renderDeltaSim() {
+      const fps = appState.simFps;
+      const spd = appState.simSpeed;
+      const readout = document.getElementById(`speed-readout`);
+      if (readout) readout.textContent = String(spd);
+
+      const noDtDist = spd * fps;
+      const withDtDist = spd;
+      const maxScale = 15 * 120;
+      const maxWidth = 432;
+
+      const barNo = document.getElementById(`bar-no-dt`);
+      const lblNo = document.getElementById(`label-no-dt`);
+      const barWith = document.getElementById(`bar-with-dt`);
+      const lblWith = document.getElementById(`label-with-dt`);
+      const note = document.getElementById(`dt-step-note`);
+
+      if (barNo) barNo.setAttribute(`width`, String(Math.max(18, Math.round((noDtDist / maxScale) * maxWidth))));
+      if (lblNo) lblNo.textContent = `${noDtDist} units/sec (varies with FPS!)`;
+      if (barWith) barWith.setAttribute(`width`, String(Math.max(24, Math.round((withDtDist / 15) * 160))));
+      if (lblWith) lblWith.textContent = `${withDtDist.toFixed(1)} units/sec`;
+      if (note) note.textContent = `Time.deltaTime = ${(1 / fps).toFixed(4)}s per frame at ${fps} FPS — distance stays ${withDtDist.toFixed(1)} u/s!`;
+    }
+
+    function togglePadKey(k) {
+      appState.padKeys[k] = !appState.padKeys[k];
+      renderPadKeys();
+      saveState();
+    }
+
+    function renderPadKeys() {
+      [`w`, `a`, `s`, `d`].forEach((k) => {
+        const btn = document.getElementById(`key-${k}`);
+        if (btn) btn.classList.toggle(`active-key`, !!appState.padKeys[k]);
+      });
+      let x = 0;
+      let y = 0;
+      if (appState.padKeys.a) x -= 1;
+      if (appState.padKeys.d) x += 1;
+      if (appState.padKeys.s) y -= 1;
+      if (appState.padKeys.w) y += 1;
+
+      const out = document.getElementById(`vec2-output`);
+      const exp = document.getElementById(`vec2-explain`);
+      if (out) out.textContent = `Vector2(${x}, ${y})`;
+      if (exp) {
+        if (x === 0 && y === 0) {
+          exp.textContent = `No net directional input. Both x and y axes read 0.`;
+        } else {
+          const xText = x === -1 ? `Left (-1)` : x === 1 ? `Right (+1)` : `Neutral (0)`;
+          const yText = y === 1 ? `Up (+1)` : y === -1 ? `Down (-1)` : `Neutral (0)`;
+          exp.textContent = `Horizontal x = ${xText}; Vertical y = ${yText}.`;
+        }
+      }
+    }
+
+    /* --- Unit 2 Explorers --- */
+    function setArrayLen(len) {
+      appState.arrLen = len;
+      appState.lastRoll = null;
+      [3, 4, 5].forEach((n) => {
+        const b = document.getElementById(`arr-btn-${n}`);
+        if (b) b.classList.toggle(`active-chip`, n === len);
+      });
+      renderArraySlots();
+      saveState();
+    }
+
+    function rollRandomIndex() {
+      appState.lastRoll = Math.floor(Math.random() * appState.arrLen);
+      renderArraySlots();
+      saveState();
+    }
+
+    function renderArraySlots() {
+      const box = document.getElementById(`array-slots`);
+      const note = document.getElementById(`array-note`);
+      if (!box) return;
+      let html = ``;
+      for (let i = 0; i < appState.arrLen; i++) {
+        const hit = appState.lastRoll === i;
+        html += `
+          <div style="padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: ${hit ? `1px solid var(--primary)` : `var(--hairline)`}; background: ${hit ? `var(--primary-container)` : `var(--background)`}; font-family: var(--font-label); font-size: var(--label-size); color: ${hit ? `var(--on-primary-container)` : `var(--on-surface)`};">
+            Index [${i}]${hit ? ` ← picked` : ``}
+          </div>
+        `;
+      }
+      html += `
+        <div style="padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: 1px dashed var(--error); background: var(--error-tint); font-family: var(--font-label); font-size: var(--label-size); color: var(--error);">
+          [${appState.arrLen}] Excluded max
+        </div>
+      `;
+      box.innerHTML = html;
+      if (note) {
+        const indices = Array.from({ length: appState.arrLen }, (_, i) => i).join(`, `);
+        note.textContent = `Random.Range(0, ${appState.arrLen}) can return ${indices} — never ${appState.arrLen}.`;
+      }
+    }
+
+    function updateInvokeTimeline() {
+      const dEl = document.getElementById(`delay-slider`);
+      const iEl = document.getElementById(`interval-slider`);
+      const delay = dEl ? Number(dEl.value) : 3.0;
+      const interval = iEl ? Number(iEl.value) : 2.0;
+
+      const dr = document.getElementById(`delay-readout`);
+      const ir = document.getElementById(`interval-readout`);
+      if (dr) dr.textContent = delay.toFixed(1);
+      if (ir) ir.textContent = interval.toFixed(1);
+
+      const svg = document.getElementById(`invoke-svg`);
+      if (!svg) return;
+      const maxT = 12;
+      const x0 = 24;
+      const x1 = 436;
+      let marks = `
+        <line x1="${x0}" y1="62" x2="${x1}" y2="62" stroke="var(--outline)" stroke-width="2"/>
+        <text x="${x0}" y="22" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">0s (Start) → 12s timeline</text>
+      `;
+      for (let sec = 0; sec <= maxT; sec += 2) {
+        const px = x0 + (sec / maxT) * (x1 - x0);
+        marks += `
+          <line x1="${px}" y1="56" x2="${px}" y2="68" stroke="var(--outline)" stroke-width="1"/>
+          <text x="${px}" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">${sec}s</text>
+        `;
+      }
+      let t = delay;
+      let count = 0;
+      while (t <= maxT + 0.01) {
+        const px = x0 + (t / maxT) * (x1 - x0);
+        const col = count === 0 ? `var(--data-3)` : `var(--data-1)`;
+        marks += `
+          <circle cx="${px}" cy="62" r="7" fill="${col}"/>
+          <text x="${px}" y="44" text-anchor="middle" fill="${col}" font-family="Geist Mono, monospace" font-size="10" font-weight="600">${t.toFixed(1)}s</text>
+        `;
+        t += interval;
+        count++;
+      }
+      svg.innerHTML = marks;
+    }
+
+    /* --- Unit 3 Labs --- */
+    function updateJumpArc(val) {
+      appState.gravMod = Number(val);
+      renderJumpArc();
+      saveState();
+    }
+
+    function renderJumpArc() {
+      const g = appState.gravMod;
+      const gr = document.getElementById(`grav-readout`);
+      if (gr) gr.textContent = g.toFixed(1);
+
+      const svg = document.getElementById(`jump-svg`);
+      if (!svg) return;
+
+      const xStart = 30;
+      const yGround = 122;
+      const width = 400;
+      const peakScale = 86 / Math.sqrt(g);
+
+      let pathD = `M ${xStart} ${yGround}`;
+      for (let step = 1; step <= 40; step++) {
+        const u = step / 40;
+        const x = xStart + u * width;
+        const heightNorm = 4 * u * (1 - u);
+        const y = yGround - heightNorm * peakScale;
+        pathD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+
+      svg.innerHTML = `
+        <line x1="20" y1="${yGround}" x2="440" y2="${yGround}" stroke="var(--outline)" stroke-width="2"/>
+        <path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+        <line x1="${xStart}" y1="${yGround}" x2="${xStart + 180}" y2="32" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="30" y="22" fill="var(--data-1)" font-family="Geist Mono, monospace" font-size="11">AddForce(Impulse) + ${g.toFixed(1)}x Gravity: natural return arc</text>
+        <text x="230" y="42" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="10">Translate (without gravity math): flies linearly</text>
+      `;
+    }
+
+    function toggleConstraint(key) {
+      appState.constraints[key] = !appState.constraints[key];
+      renderConstraints();
+      saveState();
+    }
+
+    function renderConstraints() {
+      const map = { px: `X`, py: `Y`, pz: `Z`, rx: `X`, ry: `Y`, rz: `Z` };
+      Object.keys(map).forEach((k) => {
+        const btn = document.getElementById(`c-${k}`);
+        if (!btn) return;
+        const isFrozen = !!appState.constraints[k];
+        btn.classList.toggle(`frozen`, isFrozen);
+        btn.textContent = `${map[k]}: ${isFrozen ? `Frozen` : `Free`}`;
+      });
+
+      const box = document.getElementById(`constraint-status`);
+      if (!box) return;
+      const c = appState.constraints;
+      if (c.py) {
+        box.className = `feedback-box bad`;
+        box.innerHTML = `<strong>Jump Blocked:</strong> Freezing Y Position stops the Rigidbody from moving upward when AddForce(Vector3.up) runs!`;
+      } else if (!c.px || !c.pz || !c.rx || !c.ry || !c.rz) {
+        box.className = `feedback-box ok`;
+        box.style.borderColor = `var(--warning)`;
+        box.innerHTML = `<strong>Jump Works, But Unstable:</strong> Leaving other axes or rotations unfrozen allows obstacles to tip your character over or push them off-lane.`;
+      } else {
+        box.className = `feedback-box ok`;
+        box.style.borderColor = ``;
+        box.innerHTML = `<strong>Optimal Runner Setup:</strong> Y position stays free so jumping works, while X/Z position and all rotations stay locked against obstacle knockback.`;
+      }
+    }
+
+    /* --- Render Debug Lab --- */
+    function renderDebugLab() {
+      const container = document.getElementById(`debug-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (const ch of DEBUG_CHALLENGES) {
+        const chosen = appState.debugAnswers[ch.id] || null;
+        const codeHtml = ch.code
+          .map((ln, idx) => `<div class="code-line-static"><span class="line-num">${idx + 1}</span><span class="line-code">${escapeHtml(ln)}</span></div>`)
+          .join(``);
+
+        let optsHtml = ``;
+        for (const opt of ch.options) {
+          let cls = `choice-btn`;
+          if (chosen === opt.letter) {
+            cls += opt.letter === ch.correct ? ` choice-correct` : ` choice-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerDebug('${ch.id}', '${opt.letter}')">
+              <span class="choice-letter">${opt.letter}.</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        }
+
+        let fbHtml = ``;
+        if (chosen) {
+          const isOk = chosen === ch.correct;
+          const msg = isOk ? ch.whyRight : ch.whyWrong[chosen];
+          fbHtml = `
+            <div class="feedback-box ${isOk ? `ok` : `bad`}">
+              <strong>${isOk ? `Bug Fixed!` : `Not quite — check why:`}</strong>
+              <span>${escapeHtml(msg)}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="debug-card" id="card-${ch.id}">
+            <div class="debug-header">
+              <div>
+                <span class="data-label">${escapeHtml(ch.unit)}</span>
+                <h3>${escapeHtml(ch.title)}</h3>
+              </div>
+              <span class="${chosen === ch.correct ? `status-chip` : `warn-chip`}">
+                ${chosen === ch.correct ? `Diagnosed` : `Bug Active`}
+              </span>
+            </div>
+            <div class="symptom-box"><strong>Symptom:</strong> ${escapeHtml(ch.symptom)}</div>
+            <div class="code-well">${codeHtml}</div>
+            <div class="choice-grid">${optsHtml}</div>
+            ${fbHtml}
+            <details class="fix-drawer">
+              <summary>Show Fixed Code &amp; Explanation</summary>
+              <div class="drawer-body">
+                <div class="inspector-snippet" style="white-space: pre-wrap;">${escapeHtml(ch.fixCode)}</div>
+                <p>${escapeHtml(ch.whyRight)}</p>
+              </div>
+            </details>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function answerDebug(challengeId, letter) {
+      appState.debugAnswers[challengeId] = letter;
+      renderDebugLab();
+      updateKPIs();
+      saveState();
+    }
+
+    /* --- Render Practice Quiz --- */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = appState.quizAnswers[q.id] || null;
+        const hidden = appState.quizFilter !== `all` && appState.quizFilter !== q.unit;
+
+        let optsHtml = ``;
+        for (const opt of q.options) {
+          let cls = `choice-btn`;
+          if (chosen === opt.letter) {
+            cls += opt.letter === q.correct ? ` choice-correct` : ` choice-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', '${opt.letter}')">
+              <span class="choice-letter">${opt.letter}.</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        }
+
+        let fbHtml = ``;
+        if (chosen) {
+          const isOk = chosen === q.correct;
+          fbHtml = `
+            <div class="feedback-box ${isOk ? `ok` : `bad`}">
+              <strong>${isOk ? `Correct (${q.correct})` : `Review Concept (Answer: ${q.correct})`}</strong>
+              <span>${escapeHtml(q.explain)}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card${hidden ? ` hidden-card` : ``}" id="quiz-${q.id}">
+            <div class="quiz-meta">
+              <span class="data-label">Question ${idx + 1} of ${QUIZ_QUESTIONS.length} &middot; Unit ${q.unit} &middot; ${escapeHtml(q.type)}</span>
+              ${chosen === q.correct ? `<span class="status-chip">Mastered</span>` : ``}
+            </div>
+            <h3>${escapeHtml(q.prompt)}</h3>
+            <div class="choice-grid">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qId, letter) {
+      appState.quizAnswers[qId] = letter;
+      renderQuiz();
+      updateKPIs();
+      saveState();
+    }
+
+    function filterQuiz(unitFilter) {
+      appState.quizFilter = unitFilter;
+      [`all`, `1`, `2`, `3`].forEach((f) => {
+        const b = document.getElementById(`qfilter-${f}`);
+        if (b) b.classList.toggle(`active-chip`, f === unitFilter);
+      });
+      renderQuiz();
+      saveState();
+    }
+
+    /* --- Short Answer Keyword Matcher --- */
+    function handleDrillInput(num, text) {
+      if (num === 1) appState.drillText1 = text;
+      if (num === 2) appState.drillText2 = text;
+      updateDrillBadges(num, text);
+      saveState();
+    }
+
+    function updateDrillBadges(num, text) {
+      const strip = document.getElementById(`kw-strip-${num}`);
+      if (!strip) return;
+      const lower = (text || ``).toLowerCase();
+      const badges = strip.querySelectorAll(`.kw-badge`);
+      badges.forEach((b) => {
+        const kw = b.dataset.kw;
+        let matched = false;
+        if (kw === `isactive`) {
+          matched = lower.includes(`isrunactive`) || lower.includes(`gameover`) || lower.includes(`active`) || lower.includes(`crashed`);
+        } else if (kw === `translate`) {
+          matched = lower.includes(`translate`);
+        } else {
+          matched = lower.includes(kw);
+        }
+        b.classList.toggle(`matched`, matched);
+      });
+    }
+
+    /* --- Two-step Reset --- */
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Study Progress`;
+
+      appState = {
+        completedUnits: [],
+        inspectedLines: [],
+        debugAnswers: {},
+        quizAnswers: {},
+        drillText1: ``,
+        drillText2: ``,
+        quizFilter: `all`,
+        simFps: 30,
+        simSpeed: 8,
+        padKeys: { w: false, a: false, s: false, d: false },
+        arrLen: 3,
+        lastRoll: null,
+        gravMod: 2.0,
+        constraints: { px: true, py: false, pz: true, rx: true, ry: true, rz: true }
+      };
+
+      const d1 = document.getElementById(`drill-input-1`);
+      const d2 = document.getElementById(`drill-input-2`);
+      if (d1) d1.value = ``;
+      if (d2) d2.value = ``;
+      updateDrillBadges(1, ``);
+      updateDrillBadges(2, ``);
+
+      renderAll();
+      saveState();
+    }
+
+    function renderAll() {
+      renderCodeBreakdowns();
+      [30, 60, 120].forEach((f) => {
+        const btn = document.getElementById(`fps-btn-${f}`);
+        if (btn) btn.classList.toggle(`active-chip`, f === appState.simFps);
+      });
+      const speedSlider = document.getElementById(`speed-slider`);
+      if (speedSlider) speedSlider.value = String(appState.simSpeed);
+      renderDeltaSim();
+      renderPadKeys();
+      [3, 4, 5].forEach((n) => {
+        const b = document.getElementById(`arr-btn-${n}`);
+        if (b) b.classList.toggle(`active-chip`, n === appState.arrLen);
+      });
+      renderArraySlots();
+      updateInvokeTimeline();
+      const gravSlider = document.getElementById(`grav-slider`);
+      if (gravSlider) gravSlider.value = String(appState.gravMod);
+      renderJumpArc();
+      renderConstraints();
+      renderDebugLab();
+      [`all`, `1`, `2`, `3`].forEach((f) => {
+        const b = document.getElementById(`qfilter-${f}`);
+        if (b) b.classList.toggle(`active-chip`, f === appState.quizFilter);
+      });
+      renderQuiz();
+      updateKPIs();
+    }
+
+    /* --- App Init with Shim API --- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign(appState, loaded);
+          }
+        }
+      } catch (e) {
+        /* Proceed with fresh default state */
+      }
+
+      const d1 = document.getElementById(`drill-input-1`);
+      const d2 = document.getElementById(`drill-input-2`);
+      if (d1) d1.value = appState.drillText1 || ``;
+      if (d2) d2.value = appState.drillText2 || ``;
+      updateDrillBadges(1, appState.drillText1);
+      updateDrillBadges(2, appState.drillText2);
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* Ignore outside host */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
